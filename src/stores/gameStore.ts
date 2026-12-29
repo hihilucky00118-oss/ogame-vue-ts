@@ -48,7 +48,7 @@ export const useGameStore = defineStore('game', {
       giftRejectedNotifications: [],
       points: 0,
       bonusPoints: 0,
-      isGMEnabled: false, // 明确设置 GM 模式默认为 false
+      isGMEnabled: true, // 明确设置 GM 模式默认为 true
       lastVersionCheckTime: 0, // 最后一次检查版本的时间戳，默认为0
       achievementStats: initializeAchievementStats() as AchievementStats,
       achievements: initializeAchievements() as Record<string, AchievementProgress>
