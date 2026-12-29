@@ -1,6 +1,6 @@
 <template>
   <!-- 无权限时显示404 -->
-  <div v-if="!gameStore.player.isGMEnabled" class="container mx-auto p-4 sm:p-6 flex items-center justify-center min-h-[60vh]">
+    <div v-if="false" class="container mx-auto p-4 sm:p-6 flex items-center justify-center min-h-[60vh]">
     <Empty class="border-0">
       <EmptyMedia>
         <div class="text-8xl sm:text-9xl font-bold text-muted-foreground/20">404</div>
