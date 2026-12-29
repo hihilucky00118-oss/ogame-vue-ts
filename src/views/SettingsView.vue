@@ -3,7 +3,7 @@
     <div class="flex items-center justify-between">
       <h1 class="text-2xl font-bold">{{ t('nav.settings') }}</h1>
     </div>
-
+<a href="#/gm" style="display:block; background:#e11d48; color:white; padding:12px; text-align:center; border-radius:8px; font-weight:bold; margin-bottom:16px;">點此進入 GM 控制台</a>
     <!-- 数据管理 -->
     <Card>
       <CardHeader>
