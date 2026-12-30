@@ -1,7 +1,7 @@
 import type { Fleet, Resources, BattleResult, Officer, TechnologyType } from '@/types/game'
 import { DefenseType, OfficerType } from '@/types/game'
 import { workerManager } from '@/workers/workerManager'
-import { MOON_CONFIG } from '@/config/gameConfig'
+
 import { generateId } from '@/utils/id'
 
 /**
@@ -69,8 +69,7 @@ export const simulateBattle = async (
   })
 
   // 计算月球生成概率（根据残骸场总量）
-  const totalDebris = debrisField.metal + debrisField.crystal
-  const moonChance = Math.min(MOON_CONFIG.baseChance + Math.floor(totalDebris / MOON_CONFIG.chancePerDebris), MOON_CONFIG.maxChance) / 100 // 转换为0-1的概率
+ const moonChance = debrisField.metal + debrisField.crystal > 0 ? 1 : 0
 
   // 生成战斗报告
   const battleResult: BattleResult = {
