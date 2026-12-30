@@ -434,11 +434,9 @@ const settleNPCAttackArrival = async (
 
   // 尝试生成月球（如果该位置还没有月球）
   let moon: Planet | null = null
-  const moonCheck = moonValidation.canCreateMoon(allPlanets, targetPlanet.position, battleResult.debrisField)
-  if (moonCheck.canCreate && moonCheck.chance) {
-    if (moonValidation.shouldGenerateMoon(moonCheck.chance)) {
-      moon = moonLogic.tryGenerateMoon(battleResult.debrisField, targetPlanet.position, targetPlanet.id, targetPlanet.ownerId || 'unknown')
-    }
+const moonCheck = moonValidation.canCreateMoon(allPlanets, targetPlanet.position, battleResult.debrisField)
+  if (moonCheck.canCreate) {
+    moon = moonLogic.tryGenerateMoon(battleResult.debrisField, targetPlanet.position, targetPlanet.id, targetPlanet.ownerId || 'unknown')
   }
 
   // 创建残骸场（如果有残骸）
