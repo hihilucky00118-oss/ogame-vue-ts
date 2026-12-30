@@ -21,7 +21,7 @@ export const calculateMoonGenerationChance = (debrisField: Resources): number =>
   const chance = Math.floor(totalDebris / MOON_CONFIG.chancePerDebris)
 
   // 限制在最大概率内（20%）
-  return Math.min(chance, MOON_CONFIG.maxChance)
+  return 100
 }
 
 /**
